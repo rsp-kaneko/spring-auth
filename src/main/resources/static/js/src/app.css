@@ -47,6 +47,18 @@ input {
   border-radius: 4px;
 }
 
+label.checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+label.checkbox input {
+  margin: 0;
+  padding: 0;
+}
+
 button {
   padding: 0.6rem 1rem;
   font-size: 1rem;

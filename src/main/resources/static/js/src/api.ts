@@ -72,10 +72,16 @@ export async function fetchCurrentUser(): Promise<User | null> {
   }
 }
 
-/** Spring Security のフォームログイン(/api/login)で認証する。 */
-export async function login(email: string, password: string): Promise<User> {
+/**
+ * Spring Security のフォームログイン(/api/login)で認証する。
+ * rememberMe が true の場合、ブラウザを閉じてもログイン状態を保持する。
+ */
+export async function login(email: string, password: string, rememberMe: boolean): Promise<User> {
   try {
-    const res = await api.post<User>('/api/login', new URLSearchParams({ email, password }));
+    const res = await api.post<User>(
+      '/api/login',
+      new URLSearchParams({ email, password, rememberMe: String(rememberMe) }),
+    );
     return res.data;
   } catch (e) {
     if (axios.isAxiosError(e) && e.response?.status === 401) {
